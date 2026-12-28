@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Network Studio</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+</head>
+
+<body>
+<div class="app">
+
+    <aside class="sidebar">
+        <a class="brand" href="#dashboard">
+            <span class="brand-mark">N</span>
+            <span>
+                <b>Network Studio</b>
+                <small>SOCIAL WORKSPACE</small>
+            </span>
+        </a>
+
+        <p class="eyebrow">WORKSPACE</p>
+
+        <nav>
+            <a href="#dashboard" data-page="dashboard">◈ <span>Overview</span></a>
+            <a href="#accounts" data-page="accounts">◎ <span>Accounts</span></a>
+            <a href="#activity" data-page="activity">≋ <span>Activity feed</span></a>
+            <a href="#simulation" data-page="simulation">▷ <span>Simulation</span></a>
+            <a href="#analysis" data-page="analysis">◇ <span>Bot analysis</span></a>
+            <a href="#network" data-page="network">⌘ <span>Network graph</span></a>
+        </nav>
+
+        <div class="sidebar-status">
+            <i class="dot"></i>
+            <div>
+                <b>Local workspace</b>
+                <small>Simulation server</small>
+            </div>
+        </div>
+    </aside>
+
+    <div class="workspace">
+        <header class="topbar">
+            <input id="search" type="search"
+                   placeholder="Search people or posts..."
+                   aria-label="Search posts">
+
+            <div class="top-actions">
+                <span id="breadcrumb">Overview</span>
+                <button id="save">Save</button>
+                <button id="load">Load</button>
+                <span class="live"><i class="dot"></i> Local</span>
+            </div>
+        </header>
+
+        <div class="workspace-grid">
+            <main>
+
+                <!-- OVERVIEW -->
+                <section class="page" id="dashboard">
+                    <div class="observatory">
+                        <div class="hero-content">
+                            <span class="live-label">
+                                <i class="dot"></i> LIVE NETWORK INTELLIGENCE
+                            </span>
+
+                            <h1>Network observatory</h1>
+                            <p>Explore social activity, connections and bot signals.</p>
+
+                            <div class="hero-stats">
+                                <div>
+                                    <strong id="hero-accounts">0</strong>
+                                    <small>Accounts</small>
+                                </div>
+                                <div>
+                                    <strong id="hero-interactions">0</strong>
+                                    <small>Interactions</small>
+                                </div>
+                                <div>
+                                    <strong id="hero-flagged">0</strong>
+                                    <small>Flagged</small>
+                                </div>
+                            </div>
+                        </div>
+                        <a class="art-credit" href="/credits" target="_blank">
+                            Artwork · Benlisquare / CC BY-SA 4.0
+                        </a>
+                    </div>
+
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">SOCIAL STREAM</p>
+                            <h2>Home feed</h2>
+                            <p class="muted">Explore posts from your network.</p>
+                        </div>
+                        <button class="primary" id="open-post">+ Create post</button>
+                    </div>
+
+                    <div id="feed" class="feed"></div>
+                    <button id="more" class="more">Show more posts</button>
+                </section>
+
+                <!-- ACCOUNTS -->
+                <section class="page" id="accounts" hidden>
+                    <p class="eyebrow">DIRECTORY</p>
+                    <h1>Accounts</h1>
+                    <p class="muted">Fictional accounts in the simulation.</p>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Handle</th>
+                                    <th>Risk score</th>
+                                </tr>
+                            </thead>
+                            <tbody id="account-rows"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- ACTIVITY -->
+                <section class="page" id="activity" hidden>
+                    <p class="eyebrow">EVENT LOG</p>
+                    <h1>Activity feed</h1>
+                    <p class="muted">Recent likes, comments and shares.</p>
+
+                    <div class="panel" id="events"></div>
+
+                    <form id="interaction-form" class="panel form">
+                        <h2>Add interaction</h2>
+                        <label>
+                            Account
+                            <select name="actor" id="event-actor"></select>
+                        </label>
+                        <label>
+                            Post
+                            <select name="postId" id="event-post"></select>
+                        </label>
+                        <label>
+                            Type
+                            <select name="type">
+                                <option value="like">Like</option>
+                                <option value="comment">Comment</option>
+                                <option value="share">Share</option>
+                            </select>
+                        </label>
+                        <label>
+                            Comment text
+                            <input name="text" maxlength="2000">
+                        </label>
+                        <button class="primary">Add interaction</button>
+                    </form>
+                </section>
+
+                <!-- SIMULATION -->
+                <section class="page" id="simulation" hidden>
+                    <p class="eyebrow">CONFIGURATION</p>
+                    <h1>Simulation</h1>
+                    <p class="muted">Generate a fictional social network.</p>
+
+                    <form id="simulation-form" class="panel form">
+                        <h2>Simulation settings</h2>
+                        <label>
+                            Number of accounts
+                            <input type="number" name="accounts"
+                                   min="1" max="500" value="100" required>
+                        </label>
+                        <label>
+                            Bot percentage
+                            <input type="number" name="botPercent"
+                                   min="0" max="100" value="20" required>
+                        </label>
+                        <label>
+                            Random seed
+                            <input type="number" name="seed"
+                                   value="42" required>
+                        </label>
+                        <button class="primary">Run simulation</button>
+                    </form>
+                </section>
+
+                <!-- BOT ANALYSIS -->
+                <section class="page" id="analysis" hidden>
+                    <p class="eyebrow">BEHAVIORAL SIGNALS</p>
+                    <h1>Bot analysis</h1>
+                    <p class="muted">Review account suspicion scores.</p>
+
+                    <div class="metrics" id="evaluation"></div>
+
+                    <div class="panel">
+                        <h2>How scoring works</h2>
+                        <p class="muted">
+                            High activity adds 35 points.
+                            Repeated comments add 35 points.
+                            Concentrated targeting adds 30 points.
+                            Scores of 70 or more are flagged.
+                        </p>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Account</th>
+                                    <th>Score</th>
+                                    <th>Signals</th>
+                                </tr>
+                            </thead>
+                            <tbody id="analysis-rows"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- NETWORK GRAPH -->
+                <section class="page" id="network" hidden>
+                    <p class="eyebrow">CONNECTIONS</p>
+                    <h1>Network graph</h1>
+                    <p class="muted">Connections between simulated accounts.</p>
+
+                    <div class="panel">
+                        <label class="check">
+                            <input type="checkbox" id="flagged-only">
+                            Flagged accounts only
+                        </label>
+                        <svg id="graph" viewBox="0 0 720 400"
+                             role="img" aria-label="Network connections"></svg>
+                        <p class="muted" id="graph-caption"></p>
+                    </div>
+
+                    <form id="traversal-form" class="panel form">
+                        <h2>Graph traversal</h2>
+                        <label>
+                            Start account
+                            <select id="traversal-start" name="start"></select>
+                        </label>
+                        <button class="primary">Run BFS / DFS</button>
+                        <p id="traversal-result"></p>
+                    </form>
+                </section>
+
+            </main>
+
+            <aside class="insights">
+                <div class="panel">
+                    <p class="eyebrow">ACTIVE IDENTITY</p>
+                    <div id="profile-summary"></div>
+                    <label class="form">
+                        Acting account
+                        <select id="identity"></select>
+                    </label>
+                </div>
+
+                <div class="panel">
+                    <p class="eyebrow">LIVE SIGNALS</p>
+                    <h2>Signal desk</h2>
+                    <p class="muted">Highest behavioral scores</p>
+                    <div id="risk-list"></div>
+                    <a class="text-link" href="#analysis">View bot analysis →</a>
+                </div>
+
+                <div class="panel">
+                    <p class="eyebrow">AT A GLANCE</p>
+                    <h2>Network pulse</h2>
+                    <div id="metrics" class="metrics"></div>
+                </div>
+
+                <div class="panel">
+                    <h2>Risk distribution</h2>
+                    <div id="risk-meter"></div>
+                    <div id="risk-breakdown"></div>
+                </div>
+
+                <div class="panel">
+                    <h2>Simulation status</h2>
+                    <p class="status"><i class="dot"></i> Ready</p>
+                    <p class="muted" id="status-detail"></p>
+                    <a class="text-link" href="#simulation">Configure →</a>
+                </div>
+
+                <a class="text-link" href="/credits" target="_blank">
+                    Image credits
+                </a>
+            </aside>
+        </div>
+    </div>
+</div>
+
+<dialog id="post-dialog">
+    <form id="post-form" class="form">
+        <div class="section-heading">
+            <h2>Create a post</h2>
+            <button type="button" id="close-post">Close</button>
+        </div>
+
+        <label>
+            Posting account
+            <select name="author" id="post-author"></select>
+        </label>
+
+        <label>
+            Caption
+            <textarea name="text" maxlength="2000"
+                      placeholder="Write a caption..." required></textarea>
+        </label>
+
+        <label>
+            Photo
+            <select name="photo" id="photo-select"></select>
+        </label>
+
+        <label>
+            Or upload an image
+            <input type="file" name="upload"
+                   accept="image/jpeg,image/png,image/webp">
+        </label>
+        <small>JPEG, PNG or WebP · maximum 2 MB</small>
+
+        <button class="primary">Publish post</button>
+    </form>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
